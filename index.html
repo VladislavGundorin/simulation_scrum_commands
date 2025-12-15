@@ -1,0 +1,17 @@
+<html>
+<head>
+    <title>Quote of the Day</title>
+</head>
+<body>
+    <h1>Quote of the Day</h1>
+    <div id="quote"></div>
+    <script>
+        fetch("/api/quotes/random")
+            .then(response => response.json())
+            .then(data => {
+                const quoteElement = document.getElementById("quote");
+                quoteElement.innerText = data.text;
+            });
+    </script>
+</body>
+</html>
